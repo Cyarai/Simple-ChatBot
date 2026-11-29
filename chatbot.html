@@ -21,22 +21,21 @@
         );
       }
 
-      function ChatMessage(props) {
-        const message = props.message;
-        return (
-          <div>
-            {message}
-            <img src="user.png" width="50" />
-          </div>
-        );
-      }
+      function ChatMessage({ message, sender }) {
+        // if (sender === "robot") {
+        //   return (
+        //     <div>
+        //       <img src="robot.png" width="50" />
+        //       {message}
+        //     </div>
+        //   );
+        // }
 
-      function RobotMessage(props) {
-        const robotMessage = props.message;
         return (
           <div>
-            <img src="robot.png" width="50" />
-            {robotMessage}
+            {sender === "robot" && <img src="robot.png" width="50" />}
+            {message}
+            {sender === "user" && <img src="user.png" width="50" />}
           </div>
         );
       }
@@ -44,8 +43,12 @@
       const div = (
         <>
           <ChatBox></ChatBox>
-          <ChatMessage message="test"></ChatMessage>
-          <RobotMessage message="test"></RobotMessage>
+          <ChatMessage message="test" sender="user"></ChatMessage>
+          <ChatMessage message="test" sender="robot"></ChatMessage>
+          <ChatMessage message="test" sender="user"></ChatMessage>
+          <ChatMessage message="test" sender="robot"></ChatMessage>
+          <ChatMessage message="test" sender="user"></ChatMessage>
+          <ChatMessage message="test" sender="robot"></ChatMessage>
         </>
       );
       const container = document.querySelector(".js-container");
