@@ -5,8 +5,12 @@
     <!-- <link ref="stylesheet" href="style.css" />
 
     <link /> -->
-
     <style>
+      body {
+        font-family: Arial;
+        margin-top: 0px;
+        margin-bottom: 0px;
+      }
       .send-button {
         background-color: rgb(36, 160, 237);
         border-radius: 10px;
@@ -16,13 +20,14 @@
         margin-left: 10px;
         cursor: pointer;
         font-size: 15px;
+        margin-bottom: 60px;
       }
       .chat-input {
         border-radius: 20px;
         padding: 10px 20px;
         border-width: 1px;
         font-size: 15px;
-
+        margin-bottom: 60px;
         flex-grow: 1;
       }
 
@@ -34,6 +39,49 @@
         max-width: 700px;
         margin-left: auto;
         margin-right: auto;
+        display: flex;
+        height: 100vh;
+        flex-direction: column;
+      }
+
+      .chat-message-user {
+        display: flex;
+        justify-content: end;
+
+        align-items: start;
+      }
+
+      .chat-message-robot {
+        display: flex;
+        align-items: start;
+      }
+
+      .chat-message-text {
+        background-color: grey;
+
+        padding: 15px 20px;
+
+        border-radius: 10px;
+
+        font-family: Arial;
+
+        margin-right: 10px;
+
+        margin-left: 10px;
+
+        margin-bottom: 20px;
+
+        max-width: 300px;
+      }
+
+      .chat-message-profile {
+        width: 50px;
+      }
+      .chat-message-container {
+        flex-grow: 1;
+        margin-top: 20px;
+        overflow: scroll;
+        scrollbar-width: none;
       }
     </style>
   </head>
@@ -140,17 +188,33 @@
 
       function ChatMessage({ message, sender }) {
         return (
-          <div>
-            {sender === "robot" && <img src="robot.png" width="50" />}
-            {message}
-            {sender === "user" && <img src="user.png" width="50" />}
+          <div
+            className={
+              sender === "user" ? "chat-message-user" : "chat-message-robot"
+            }
+          >
+            {sender === "robot" && (
+              <img src="robot.png" className="chat-message-profile" />
+            )}
+            <div className="chat-message-text">{message}</div>
+
+            {sender === "user" && (
+              <img src="user.png" className="chat-message-profile" />
+            )}
           </div>
         );
       }
 
       function ChatMessages({ chatMessages }) {
+        const chatMessageRef = React.useRef(null);
+        React.useEffect(() => {
+          const containerElem = chatMessageRef.current;
+          if (containerElem) {
+            containerElem.scrollTop = containerElem.scrollHeight;
+          }
+        }, [chatMessages]);
         return (
-          <>
+          <div className="chat-message-container" ref={chatMessageRef}>
             {chatMessages.map((chatMessage) => {
               return (
                 <ChatMessage
@@ -160,7 +224,7 @@
                 />
               );
             })}
-          </>
+          </div>
         );
       }
 
@@ -190,12 +254,13 @@
 
         return (
           <div className="app-container">
-            <ChatBox
+            <ChatMessage />
+            <ChatMessages
               chatMessages={chatMessages}
               setChatMessages={setChatMessages}
             />
-            <ChatMessage />
-            <ChatMessages
+
+            <ChatBox
               chatMessages={chatMessages}
               setChatMessages={setChatMessages}
             />
